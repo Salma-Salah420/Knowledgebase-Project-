@@ -382,9 +382,25 @@
     
 
 
+    <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Alexandria -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Alexandria">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#City"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#City"/>
+    </owl:NamedIndividual>
+    
+
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
         <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar"/>
         <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Layla"/>
@@ -406,6 +422,7 @@
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Alexandria"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
         <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan"/>
         <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">78</age>
@@ -425,6 +442,7 @@
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
         <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima"/>
         <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">81</age>
@@ -444,6 +462,7 @@
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Kareem -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Kareem">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
         <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan"/>
         <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima"/>
@@ -464,6 +483,7 @@
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Layla -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Layla">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Alexandria"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
         <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar"/>
         <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">53</age>
@@ -483,6 +503,7 @@
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Mona -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Mona">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
         <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali"/>
         <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">29</age>
@@ -502,6 +523,7 @@
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Nour -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Nour">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
         <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali"/>
         <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Mona"/>
@@ -522,6 +544,7 @@
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
         <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan"/>
         <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima"/>
@@ -543,6 +566,7 @@
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Sara -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Sara">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
         <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar"/>
         <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Layla"/>
@@ -563,6 +587,7 @@
     <!-- http://www.semanticweb.org/team/ontologies/2026/family-tree#Zain -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Zain">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
         <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali"/>
         <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Mona"/>
