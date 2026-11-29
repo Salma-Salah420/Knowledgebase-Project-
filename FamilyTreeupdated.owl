@@ -1,0 +1,411 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/team/ontologies/2026/family-tree#"
+     xml:base="http://www.semanticweb.org/team/ontologies/2026/family-tree"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree"/>
+
+    <!-- Datatypes -->
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+
+    <!-- Object Properties -->
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#bornIn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Place"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasAncestor">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasBiologicalFather">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasParent"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasBiologicalMother">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasParent"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasChild">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasParent"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasOccupation">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Occupation"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasParent">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasAncestor"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasSibling">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasSpouse">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:ObjectProperty>
+
+    <!-- Data Properties -->
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#age">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#birthDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#birthYear">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#fullName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#gender">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#isAlive">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#jobTitle">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#marriageYear">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#nationalID">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#phoneNumber">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <!-- Classes -->
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ancestor">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasAncestor"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#City">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Place"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Grandparent">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasChild"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Parent"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#MarriedPerson">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasSpouse"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Occupation">
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Place"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Parent">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasChild"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#ParentWithTwoChildren">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#hasChild"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Person"/>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Place"/>
+
+    <!-- Individuals -->
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Alexandria">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#City"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#City"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
+        <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar"/>
+        <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Layla"/>
+        <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Mona"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">31</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1995-09-10</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1995</birthYear>
+        <fullName>Ali Omar Al-Sayed</fullName>
+        <gender>Male</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>Software Engineer</jobTitle>
+        <marriageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</marriageYear>
+        <nationalID>29509100101122</nationalID>
+        <phoneNumber>+201066667777</phoneNumber>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Alexandria"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
+        <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">78</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1948-08-20</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1948</birthYear>
+        <fullName>Fatima Ahmed Mansour</fullName>
+        <gender>Female</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>Consultant Physician</jobTitle>
+        <marriageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1968</marriageYear>
+        <nationalID>24808200105678</nationalID>
+        <phoneNumber>+201022223333</phoneNumber>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
+        <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">81</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1945-05-12</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1945</birthYear>
+        <fullName>Hassan Omar Al-Sayed</fullName>
+        <gender>Male</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>University Professor</jobTitle>
+        <marriageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1968</marriageYear>
+        <nationalID>24505120101234</nationalID>
+        <phoneNumber>+201011112222</phoneNumber>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Kareem">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
+        <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan"/>
+        <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima"/>
+        <hasSibling rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">51</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1975-07-22</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1975</birthYear>
+        <fullName>Kareem Hassan Al-Sayed</fullName>
+        <gender>Male</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>High School Teacher</jobTitle>
+        <nationalID>27507220103322</nationalID>
+        <phoneNumber>+201055556666</phoneNumber>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Layla">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Alexandria"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
+        <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">53</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1973-11-04</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1973</birthYear>
+        <fullName>Layla Ibrahim Khalil</fullName>
+        <gender>Female</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>Pediatrician</jobTitle>
+        <marriageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1993</marriageYear>
+        <nationalID>27311040107766</nationalID>
+        <phoneNumber>+201044445555</phoneNumber>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Mona">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
+        <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">29</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1997-04-18</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1997</birthYear>
+        <fullName>Mona Mahmoud Youssef</fullName>
+        <gender>Female</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>Data Scientist</jobTitle>
+        <marriageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</marriageYear>
+        <nationalID>29704180104433</nationalID>
+        <phoneNumber>+201077778888</phoneNumber>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Nour">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
+        <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali"/>
+        <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Mona"/>
+        <hasSibling rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Zain"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2023-10-30</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</birthYear>
+        <fullName>Nour Ali Al-Sayed</fullName>
+        <gender>Female</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>Child</jobTitle>
+        <nationalID>32310300102211</nationalID>
+        <phoneNumber>+201000001111</phoneNumber>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
+        <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan"/>
+        <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima"/>
+        <hasSpouse rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Layla"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">56</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1970-03-15</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1970</birthYear>
+        <fullName>Omar Hassan Al-Sayed</fullName>
+        <gender>Male</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>Chief Civil Engineer</jobTitle>
+        <marriageYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1993</marriageYear>
+        <nationalID>27003150109988</nationalID>
+        <phoneNumber>+201033334444</phoneNumber>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Sara">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Female"/>
+        <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar"/>
+        <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Layla"/>
+        <hasSibling rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">1999-12-05</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1999</birthYear>
+        <fullName>Sara Omar Al-Sayed</fullName>
+        <gender>Female</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>Pharmacist</jobTitle>
+        <nationalID>29912050106655</nationalID>
+        <phoneNumber>+201088889999</phoneNumber>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Zain">
+        <bornIn rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Cairo"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Male"/>
+        <hasBiologicalFather rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali"/>
+        <hasBiologicalMother rdf:resource="http://www.semanticweb.org/team/ontologies/2026/family-tree#Mona"/>
+        <age rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</age>
+        <birthDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-06-15</birthDate>
+        <birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2021</birthYear>
+        <fullName>Zain Ali Al-Sayed</fullName>
+        <gender>Male</gender>
+        <isAlive rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isAlive>
+        <jobTitle>Child</jobTitle>
+        <nationalID>32106150108899</nationalID>
+        <phoneNumber>+201099990000</phoneNumber>
+    </owl:NamedIndividual>
+
+    <!-- General Axioms -->
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Ali"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Fatima"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Hassan"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Kareem"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Layla"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Mona"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Nour"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Omar"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Sara"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/team/ontologies/2026/family-tree#Zain"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
