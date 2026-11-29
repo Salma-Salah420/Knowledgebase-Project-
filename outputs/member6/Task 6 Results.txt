@@ -1,0 +1,43 @@
+Project 17 | Family Tree (Genealogy) Ontology
+Member 6 | Amr | Reasoning, DL Query, and SPARQL
+
+Ontology: family-tree.owl
+Source revision: 810207c2d19a83f4e076617208400418e30c143e
+Environment: Protégé Desktop 5.6.9, HermiT 1.4.3.456, SPARQL Query Plugin 3.0.0
+
+HermiT consistency check
+HermiT classified the ontology successfully in 196 ms. Protégé displayed "Reasoner active" and the "Explain inconsistent ontology" action was disabled. The active ontology shows 12 individuals, including 10 people and the 2 cities from the latest revision.
+Evidence: 00-hermit-active.png
+
+DL Query 1 | People with at least two children
+Expression: :ParentWithTwoChildren
+Instances (6): Ali, Fatima, Hassan, Layla, Mona, Omar.
+This membership is inferred. The class requires at least two distinct children, and HermiT derives hasChild links from the inverse of hasParent. The ontology declares the ten people distinct.
+Evidence: 01-dl-parents-with-two-children.png
+
+DL Query 2 | Ancestors of Zain
+Expression: inverse :hasAncestor value :Zain
+Instances (6): Ali, Fatima, Hassan, Layla, Mona, Omar.
+The inverse expression returns individuals that Zain has as ancestors. For example, Zain's biological father is Ali, Ali's biological father is Omar, and Omar's biological father is Hassan. The parent subproperty hierarchy and transitivity of hasAncestor entail that Hassan is Zain's ancestor.
+Evidence: 02-dl-ancestors-of-zain.png
+
+SPARQL 1 | People born before 1980 and their birth cities
+Query: 03-born-before-1980.rq
+Evidence: 03-sparql-born-before-1980.png
+
+Name                       Year  City
+Hassan Omar Al-Sayed       1945  Cairo
+Fatima Ahmed Mansour       1948  Alexandria
+Omar Hassan Al-Sayed       1970  Cairo
+Layla Ibrahim Khalil       1973  Alexandria
+Kareem Hassan Al-Sayed     1975  Cairo
+
+SPARQL 2 | Omar's grandchildren
+Query: 04-grandchildren-of-omar.rq
+Evidence: 04-sparql-grandchildren-of-omar.png
+
+Name
+Nour Ali Al-Sayed
+Zain Ali Al-Sayed
+
+The SPARQL query follows exactly two child-to-parent steps using the recorded biological father or mother properties. It matches both grandchildren through Ali.
