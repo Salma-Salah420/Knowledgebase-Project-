@@ -1,0 +1,11 @@
+DL Query: :ParentWithTwoChildren
+
+Instances (6)
+Ali
+Fatima
+Hassan
+Layla
+Mona
+Omar
+
+Evidence: 06-01-DL-parents-with-two-children.jpg

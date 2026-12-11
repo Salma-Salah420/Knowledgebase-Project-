@@ -1,0 +1,5 @@
+Ontology: FamilyTreeupdated.owl
+Protégé Desktop 5.6.9 | HermiT 1.4.3.456
+Result: Consistent. HermiT classified the ontology successfully.
+Evidence: 06-00-HermiT-consistent.jpg
+Source SHA-256: bd83360ecfa3f7024371a1ced257b9b22073d6c0a62d841370c7689195764531

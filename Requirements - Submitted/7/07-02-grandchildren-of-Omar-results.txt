@@ -1,0 +1,7 @@
+SPARQL query: 07-02-grandchildren-of-Omar.rq
+Evidence: 07-02-SPARQL-grandchildren-of-Omar.jpg
+
+Results (2)
+name
+Nour Ali Al-Sayed
+Zain Ali Al-Sayed

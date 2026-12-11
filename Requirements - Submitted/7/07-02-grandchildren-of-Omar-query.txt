@@ -1,0 +1,8 @@
+PREFIX ft: <http://www.semanticweb.org/team/ontologies/2026/family-tree#>
+SELECT DISTINCT ?name
+WHERE {
+  ?grandchild (ft:hasBiologicalFather|ft:hasBiologicalMother) ?parent .
+  ?parent (ft:hasBiologicalFather|ft:hasBiologicalMother) ft:Omar .
+  ?grandchild ft:fullName ?name .
+}
+ORDER BY ?name

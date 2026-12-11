@@ -1,0 +1,13 @@
+DL Query: inverse :hasAncestor value :Zain
+
+Instances (6)
+Ali
+Fatima
+Hassan
+Layla
+Mona
+Omar
+
+Inferred example: Hassan is an ancestor of Zain through Zain, Ali, Omar, and Hassan.
+Evidence: 06-02-DL-ancestors-of-Zain-inferred.jpg
+Highlighted inference evidence: 06-03-Zain-inferred-ancestors-highlighted.jpg

@@ -1,0 +1,10 @@
+SPARQL query: 07-01-born-before-1980.rq
+Evidence: 07-01-SPARQL-born-before-1980.jpg
+
+Results (5)
+name | year | city
+Hassan Omar Al-Sayed | 1945 | Cairo
+Fatima Ahmed Mansour | 1948 | Alexandria
+Omar Hassan Al-Sayed | 1970 | Cairo
+Layla Ibrahim Khalil | 1973 | Alexandria
+Kareem Hassan Al-Sayed | 1975 | Cairo

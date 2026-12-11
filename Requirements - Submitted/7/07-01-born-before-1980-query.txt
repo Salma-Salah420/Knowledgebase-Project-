@@ -1,0 +1,9 @@
+PREFIX ft: <http://www.semanticweb.org/team/ontologies/2026/family-tree#>
+SELECT ?name ?year ?city
+WHERE {
+  ?person ft:fullName ?name ;
+          ft:birthYear ?year .
+  OPTIONAL { ?person ft:bornIn ?city . }
+  FILTER (?year < 1980)
+}
+ORDER BY ?year ?name
